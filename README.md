@@ -12,7 +12,7 @@ O trabalho reconstrói, a partir do código, do histórico do git e dos rastros 
 
 Ordem sugerida de leitura:
 
-1. **[docs/adrs/README.md](docs/adrs/README.md)**: índice das 15 ADRs. Traz a linha do tempo, o diagrama Mermaid das relações e os 12 candidatos avaliados que não viraram ADR, com a justificativa pela regra dos 3 Es.
+1. **[docs/adrs/README.md](docs/adrs/README.md)**: índice das 15 ADRs. Traz a linha do tempo, o diagrama Mermaid das relações e os 14 candidatos avaliados que não viraram ADR, com a justificativa pela regra dos 3 Es.
 2. **As ADRs, em ordem** ([ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade.md) a [ADR-015](docs/adrs/ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md)). Para um resumo rápido, há três trilhas:
    - **Tenancy:** [004](docs/adrs/ADR-004-isolamento-por-schema-por-clinica.md) → [013](docs/adrs/ADR-013-criptografia-de-cpf-e-notas-clinicas-em-nivel-de-campo.md) → [014](docs/adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md). Inclui a divergência de motivo registrada.
    - **Lembretes:** [005](docs/adrs/ADR-005-lembretes-sincronos-por-comando-agendado.md) → [006](docs/adrs/ADR-006-fila-redis-com-worker-dedicado-para-lembretes.md) → [007](docs/adrs/ADR-007-sms-twilio-como-canal-dos-lembretes.md) → [015](docs/adrs/ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-sms.md).
@@ -55,6 +55,7 @@ Restrições respeitadas:
 7. **Verificação automática.** O `validar_adrs.py` confere tudo o que o fluxo do avaliador confere: nomes, numeração, faixa, status, data e ordem; seções; hashes e caminhos; data igual a um commit ou rastro citado; reciprocidade; Superseded; índice x metadados x Mermaid. Ele também confere uma coisa a mais: todo timestamp de Slack citado precisa existir no export.
 8. **HLD e C4.** Escrevi a partir do código do HEAD, não do `docs/ARQUITETURA.md`. O C4 seguiu o HLD, que fez o papel do FDD que o gerador do professor espera e que este repositório não tem. Rodei o `-checkonly` e revisei os PNGs.
 9. **Revisão afirmação por afirmação.** Cada frase do HLD que dizia "existe", "registra" ou "garante" foi conferida no código ou no rastro. As correções estão na seção de erros abaixo.
+10. **Revisão final de aderência.** Conferi a entrega critério a critério contra o enunciado: restrições, validador, hashes, caminhos, `-checkonly` e leitura de cada ADR contra as fontes. Dois commits do histórico não tinham sido avaliados em lugar nenhum: a adoção do Sentry (`2bc64ae`) e o canal de log (`abd9fdd`, depois `69b2887`). Os dois entraram na lista de candidatos que não viraram ADR, com a justificativa. Também alinhei o C2 ao HLD, que marca o servidor web de produção como Needs Input.
 
 ## Prompts que escrevi ou adaptei
 

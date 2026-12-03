@@ -53,6 +53,8 @@ Legenda:
 | Convenção de nomes de branch | Slack 2021-07-14 | n/a | Fora |
 | Microsserviço da agenda | `docs/ARQUITETURA.md` (próximos passos) | `e3b2252` (extração interna) | Fora |
 | Evento de status e listeners | sem rastro | `8aad4ed`, `9c5c3ab`, `3f24942` | Fora |
+| Monitoramento de erros com Sentry | sem rastro da escolha (postmortem 2022-04-14 só o cita em uso) | `2bc64ae`, `4e03756` | Fora |
+| Canal de log (diário, depois `stderr`) | sem rastro | `abd9fdd`, `69b2887` | Fora (troca para `stderr` citada na ADR-010) |
 | Entrypoint que migra e semeia no dev | Slack 2025-03-11 | `eff7ee9` | Fora |
 
 ## Como a data de cada ADR foi escolhida

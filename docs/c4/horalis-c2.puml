@@ -16,7 +16,7 @@ System_Ext(sentry, "Sentry", "Monitoramento de erros")
 System_Boundary(horalis, "Horalis") {
     Container(app_mobile, "App do paciente", "Aplicativo móvel (código fora do repositório)", "Cliente da API v1")
     Container(lb, "Balanceador de carga", "AWS", "Distribui as requisições entre as instâncias da aplicação")
-    Container(nginx, "Servidor web", "nginx 1.27", "Entrega public/ e repassa PHP à aplicação; gzip")
+    Container(nginx, "Servidor web", "nginx 1.27 (compose; produção: Needs Input)", "Entrega public/ e repassa PHP à aplicação; gzip")
     Container(web, "Aplicação web", "PHP 8.2-FPM, Laravel 10", "Painel em Blade, API REST /api/v1 (Sanctum), tenancy por tenant_id, health check")
     Container(scheduler, "Scheduler", "PHP 8.2, Laravel 10 (schedule:work)", "Roda lembretes:enfileirar a cada 10 minutos")
     Container(worker, "Worker", "PHP 8.2, Laravel 10 (queue:work)", "Processa a fila notificacoes: envia os lembretes pela cadeia WhatsApp > SMS")
